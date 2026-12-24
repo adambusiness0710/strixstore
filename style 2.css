@@ -1,0 +1,48 @@
+:root{--ink:#121214;--fleece:#e6e5e3;--navy:#1b2250;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tajawal,sans-serif;background:var(--white);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,header b{font-family:Alexandria,Tajawal,sans-serif}
+img{max-width:100%}
+a{color:inherit}
+header{display:flex;justify-content:space-between;padding:18px 6%;background:var(--fleece)}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding:40px 6% 70px;background:var(--fleece)}
+h1{font-size:clamp(2.8rem,8vw,6.5rem);line-height:1.25}
+.hero p{font-size:1.2rem;margin:16px 0 24px}
+.btn{display:inline-block;background:var(--ink);color:var(--white);border:0;padding:14px 32px;font:700 1.05rem Tajawal,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,transform .15s}
+.btn:hover{background:var(--navy)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5}
+.rack{display:flex;justify-content:center}
+.rack img{width:46%;height:auto;mix-blend-mode:multiply;transform-origin:top center;animation:swing 5s ease-in-out infinite alternate}
+.rack img+img{animation-delay:-2.5s}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.tape{display:flex;direction:ltr;overflow:hidden;background:var(--navy);color:var(--white);padding:12px 0;font-weight:700;white-space:nowrap;transform:rotate(-1.5deg) scale(1.03)}
+.tape div{animation:run 18s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+main{padding:70px 6%}
+h2{font-size:2rem;margin-bottom:28px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px}
+.card{border:0;background:none;text-align:start;font:inherit;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.card.show{opacity:1;transform:none}
+.card figure{aspect-ratio:4/5;overflow:hidden;background:var(--white);border:1px solid var(--fleece)}
+.card img{width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.card:hover img{transform:scale(1.07)}
+.card h3{font-size:1rem;margin-top:12px}
+.card .btn{display:block;text-align:center;margin-top:10px}
+footer{background:var(--ink);color:var(--white);text-align:center;padding:36px 6%}
+dialog{margin:auto;width:min(880px,94vw);max-height:92vh;border:0;padding:24px}
+dialog[open]{display:grid;grid-template-columns:1fr 1fr;gap:24px;animation:up .35s ease}
+dialog::backdrop{background:#000a}
+@keyframes up{from{opacity:0;transform:translateY(50px)}}
+#photo{width:100%;align-self:start}
+.close{position:absolute;top:8px;left:8px;width:38px;height:38px;border:0;background:var(--fleece);cursor:pointer}
+form{display:grid;gap:10px;padding-top:24px}
+label{display:grid;font-weight:700}
+input,select{width:100%;padding:11px;font:inherit;border:1px solid #999;background:var(--white)}
+fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px}
+fieldset label{display:flex;gap:6px;align-items:center;font-weight:400}
+fieldset input{width:auto}
+.trap{position:absolute;opacity:0;width:1px;pointer-events:none}
+@media(max-width:700px){.hero,dialog[open]{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
