@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجر الباغي | جوغر وهودي</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>متجر الباغي</b><a href="#shop">تسوق</a></header>
+<section class="hero">
+  <div>
+    <h1>واسع.<br>دافئ.<br>على راحتك.</h1>
+    <p>جوغر باغي وهودي قصير. اطلب الآن وادفع عند الاستلام.</p>
+    <a class="btn" href="#shop">شوف المنتجات</a>
+  </div>
+  <div class="rack"><img class="wide" src="hoodies.webp" alt="هودي قصير بأربعة ألوان"><img src="jogger-grey.webp" alt="جوغر رمادي"><img src="jogger-black.webp" alt="جوغر أسود"></div>
+</section>
+<div class="tape" aria-hidden="true"><div>SUPER BAGGY • CROPPED HOODIE • UNISEX • SUPER BAGGY • CROPPED HOODIE • UNISEX •&nbsp;</div><div>SUPER BAGGY • CROPPED HOODIE • UNISEX • SUPER BAGGY • CROPPED HOODIE • UNISEX •&nbsp;</div></div>
+<main id="shop"><h2>المنتجات</h2><div id="grid"></div></main>
+<footer>الدفع عند الاستلام. نتصل بك لتأكيد الطلب وسعر التوصيل.</footer>
+
+<dialog id="modal">
+  <button class="close" aria-label="إغلاق">✕</button>
+  <img id="photo" alt="">
+  <form id="order">
+    <h3 id="name" dir="auto"></h3>
+    <strong id="price"></strong>
+    <fieldset id="colors"><legend>اللون</legend></fieldset>
+    <label>المقاس<select name="size" required><option value="">اختر</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+    <label>الكمية<input name="qty" type="number" min="1" max="10" value="1" required></label>
+    <label>الاسم الكامل<input name="fullname" autocomplete="name" maxlength="80" required></label>
+    <label>الهاتف<input name="phone" type="tel" dir="ltr" pattern="0[567][0-9]{8}" placeholder="0550000000" required></label>
+    <label>الولاية<select name="wilaya" id="wilaya" required><option value="">اختر</option></select></label>
+    <label>البلدية والعنوان<input name="address" maxlength="200" required></label>
+    <input name="website" class="trap" tabindex="-1" autocomplete="off">
+    <button class="btn">أكد الطلب</button>
+    <p id="status" role="status"></p>
+  </form>
+</dialog>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
